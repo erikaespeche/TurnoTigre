@@ -51,8 +51,10 @@ namespace Web.Pages.Administrativo
                     Matricula = $"{matTipo} {matNum}".Trim(), Email = email ?? "", Telefono = tel ?? ""
                 };
                 var esps = (especialidades ?? Array.Empty<int>()).ToList();
+                // RF2: el administrativo da de alta y edita profesionales (eliminar queda para el SuperAdmin)
                 if (id.HasValue) negocio.Editar(p, esps); else negocio.Crear(p, esps);
-                TempData["Mensaje"] = $"Se guardó a {Catalogos.Normalizar(p.Apellido)}, {Catalogos.Normalizar(p.Nombre)}.";
+                TempData["Mensaje"] = $"Se guardó a {Catalogos.Normalizar(p.Apellido)}, {Catalogos.Normalizar(p.Nombre)}." +
+                                      (id.HasValue ? "" : " Ya podés crearle sus agendas. Si va a usar el sistema, el Super Admin le crea el usuario desde Usuarios → Nuevo usuario con el mismo DNI.");
                 return RedirectToPage();
             }
             catch (Exception ex)
@@ -66,6 +68,8 @@ namespace Web.Pages.Administrativo
         {
             try
             {
+                if (!User.IsInRole(Roles.SuperAdmin))
+                throw new Exception("Solo el Super Admin puede eliminar profesionales.");
                 var p = negocio.Obtener(id);
                 negocio.Eliminar(id);
                 TempData["Mensaje"] = p != null ? $"Se eliminó a {p.Completo}." : "El profesional se eliminó.";

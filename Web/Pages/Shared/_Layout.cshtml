@@ -1,4 +1,4 @@
-﻿@using System.Security.Claims
+@using System.Security.Claims
 @{
     var paginaActual = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
     var esRegistro = paginaActual == "/Registro";
@@ -42,12 +42,13 @@
         <div class="tt-container tt-header-content">
             <a class="tt-brand" asp-page="/Index" aria-label="Municipio de Tigre - Inicio">
                 <img class="tt-logo" src="~/img/logo.svg" alt="Tigre Municipio" />
+                <span class="tt-brand-portal">Portal de Salud<small>Turnos online</small></span>
             </a>
 
             <nav class="tt-nav" aria-label="Navegación principal">
                 <button type="button" class="theme-btn" title="Cambiar a modo oscuro" aria-label="Cambiar a modo oscuro">
-                    <svg class="i-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                    <svg class="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    <svg class="i-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+                    <svg class="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
                 </button>
                 @if (autenticado)
                 {
@@ -57,8 +58,8 @@
                         </button>
                         <div class="dropdown-menu dropdown-menu-end">
                             <div class="dropdown-header">Mi perfil · <span class="tt-role-tag">@RolEtiqueta</span></div>
-                            <a class="dropdown-item" asp-page="@(esPaciente ? "/Pacientes/MisDatos" : "/MisDatos")">Mis datos<small>Ver y modificar mis datos de contacto</small></a>
-                            <a class="dropdown-item" asp-page="/CambiarPassword">Cambiar contraseña<small>Elegir una contraseña nueva</small></a>
+                            <a class="dropdown-item" asp-page="@(esPaciente ? "/Pacientes/MisDatos" : "/MisDatos")">Mis datos</a>
+                            <a class="dropdown-item" asp-page="/CambiarPassword">Cambiar contraseña</a>
                         </div>
                     </div>
                     <form method="post" asp-page="/Salir" class="d-inline">
@@ -89,12 +90,15 @@
                         <div class="dropdown">
                             <button class="tt-link" type="button" data-bs-toggle="dropdown" aria-expanded="false">Paneles ▾</button>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item" asp-page="/Administrativo/TurnosDelDia">Panel administrativo<small>Agendas, profesionales, pacientes y turnos del día</small></a>
-                                <a class="dropdown-item" asp-page="/Medico/MiAgenda">Panel médico<small>Agenda e historias clínicas de un profesional</small></a>
-                                <a class="dropdown-item" asp-page="/Pacientes/Index">Panel de pacientes<small>Turnos y familiares, como los ve el paciente</small></a>
+                                <a class="dropdown-item" asp-page="/Administrativo/TurnosDelDia">Panel administrativo</a>
+                                <a class="dropdown-item" asp-page="/Medico/MiAgenda">Panel médico</a>
+                                <a class="dropdown-item" asp-page="/Pacientes/Index">Panel de pacientes</a>
                             </div>
                         </div>
-                        <a class="tt-link @Act("/Admin/")" asp-page="/Admin/Usuarios">Usuarios</a>
+                        <a class="tt-link @Act("/Admin/Usuarios", "/Admin/Nuevo", "/Admin/Editar")" asp-page="/Admin/Usuarios">Usuarios</a>
+                        <a class="tt-link @Act("/Admin/Auditoria")" asp-page="/Admin/Auditoria">Auditoría</a>
+                        <a class="tt-link @Act("/Administrativo/Catalogos")" asp-page="/Administrativo/Catalogos">Centros y especialidades</a>
+
                     }
                     @if (verPaciente)
                     {
@@ -113,19 +117,18 @@
                         <div class="dropdown">
                             <button class="tt-link @Act("/Administrativo/Pacientes", "/Administrativo/PacienteForm", "/Administrativo/PacienteDetalle")" type="button" data-bs-toggle="dropdown" aria-expanded="false">Pacientes ▾</button>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item" asp-page="/Administrativo/Pacientes">Listar pacientes<small>Buscar un paciente y ver sus datos y turnos</small></a>
-                                <a class="dropdown-item" asp-page="/Administrativo/PacienteForm">Nuevo paciente<small>Registrar un paciente que todavía no está cargado</small></a>
+                                <a class="dropdown-item" asp-page="/Administrativo/Pacientes">Listar pacientes</a>
+                                <a class="dropdown-item" asp-page="/Administrativo/PacienteForm">Nuevo paciente</a>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button class="tt-link @Act("/Administrativo/GenerarAgenda", "/Administrativo/Agendas")" type="button" data-bs-toggle="dropdown" aria-expanded="false">Agendas ▾</button>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item" asp-page="/Administrativo/GenerarAgenda">Generar agenda<small>Crear la configuración de un profesional</small></a>
-                                <a class="dropdown-item" asp-page="/Administrativo/Agendas">Listar agendas creadas<small>Buscar, editar o eliminar agendas ya configuradas</small></a>
+                                <a class="dropdown-item" asp-page="/Administrativo/GenerarAgenda">Generar agenda</a>
+                                <a class="dropdown-item" asp-page="/Administrativo/Agendas">Agendas creadas</a>
                             </div>
                         </div>
                         <a class="tt-link @Act("/Administrativo/Profesionales")" asp-page="/Administrativo/Profesionales">Profesionales</a>
-                        <a class="tt-link @Act("/Administrativo/Catalogos")" asp-page="/Administrativo/Catalogos">Centros y especialidades</a>
                         <a class="tt-link @Act("/Administrativo/TurnosDelDia")" asp-page="/Administrativo/TurnosDelDia">Turnos del día</a>
                     }
                 </div>
@@ -135,13 +138,12 @@
         <div class="tt-strip">
             <div class="tt-container tt-strip-content">
                 <span>@ViewData["Title"]</span>
-                <span class="tt-slogan">Tigre es mi vida</span>
             </div>
         </div>
     </header>
 
     <main class="tt-main tt-container">
-@RenderBody()
+        @RenderBody()
     </main>
 
     <footer class="tt-footer">
